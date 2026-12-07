@@ -23,7 +23,6 @@ import {
   STORE_ADDRESS,
   STORE_PHONE
 } from "./data/config";
-import { AiAssistant } from "./components/AiAssistant";
 import { LegalPages } from "./components/LegalPages";
 import { AboutMe } from "./components/AboutMe";
 import { CookieConsent } from "./components/CookieConsent";
@@ -776,21 +775,6 @@ export default function App() {
           onViewCart={() => setCurrentView('cart')}
         />
       )}
-
-      {/* AI Assistant UI */}
-      {currentView !== 'blog' && (
-        <AiAssistant 
-          onAddToCart={addToCart} 
-          onCheckoutRedirect={() => setCurrentView('cart')}
-          cart={cart}
-          totalPrice={totalPrice}
-          menuSweet={menuSweet}
-          menuSavory={menuSavory}
-        />
-      )}
-
-
-
 
       <AddonModal 
         selectedItemForAddon={selectedItemForAddon}

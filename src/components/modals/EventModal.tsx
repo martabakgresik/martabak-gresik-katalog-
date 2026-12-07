@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CalendarHeart } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
+import { isAiImageUrl } from '../../utils/aiImage';
 
 interface EventModalProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface EventModalProps {
 
 export const EventModal: React.FC<EventModalProps> = ({ isOpen, onClose }) => {
   const { storeSettings } = useAppStore();
+  const bannerImage = isAiImageUrl(storeSettings.eventModalImage) ? '' : storeSettings.eventModalImage;
 
   if (!isOpen) return null;
 
@@ -29,10 +31,10 @@ export const EventModal: React.FC<EventModalProps> = ({ isOpen, onClose }) => {
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           className="relative w-full max-w-lg bg-white dark:bg-zinc-900 rounded-[2rem] shadow-2xl overflow-hidden"
         >
-          {storeSettings.eventModalImage && (
+          {bannerImage && (
             <div className="w-full h-48 md:h-56 bg-brand-orange/10 relative">
               <img 
-                src={storeSettings.eventModalImage} 
+                src={bannerImage}
                 alt="Event Banner" 
                 className="w-full h-full object-cover"
                 onError={(e) => {
@@ -44,7 +46,7 @@ export const EventModal: React.FC<EventModalProps> = ({ isOpen, onClose }) => {
           )}
           
           <div className="p-6 md:p-8">
-            {!storeSettings.eventModalImage && (
+            {!bannerImage && (
               <div className="w-16 h-16 bg-brand-orange/10 rounded-full flex justify-center items-center mb-6">
                 <CalendarHeart className="w-8 h-8 text-brand-orange" />
               </div>
