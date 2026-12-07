@@ -12,6 +12,7 @@ import Papa from 'papaparse';
 registerLocale('id', id);
 import { MENU_SWEET, MENU_SAVORY, ADDONS_SWEET, ADDONS_SAVORY } from '../data/config';
 import { useAppStore } from '../store/useAppStore';
+import { isAiImageUrl } from '../utils/aiImage';
 
 export const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -79,6 +80,7 @@ export const AdminDashboard = () => {
   const [isGeneratingContent, setIsGeneratingContent] = useState(false);
   const [isGeneratingImageField, setIsGeneratingImageField] = useState(false);
   const [isImageLoading, setIsImageLoading] = useState(false);
+  const [showAiImagePreview, setShowAiImagePreview] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
 
   const generateDynamicTitle = async () => {
@@ -142,6 +144,7 @@ export const AdminDashboard = () => {
       if (data?.choices?.[0]?.message?.content) {
         let aiPromptStr = data.choices[0].message.content.replace(/["*]/g, '').trim();
         const safePrompt = encodeURIComponent(aiPromptStr);
+        setShowAiImagePreview(true);
         updateStoreSetting('eventModalImage', `/api/image?prompt=${safePrompt}&model=${selectedImageModel}&width=800&height=400&seed=${Math.floor(Math.random()*1000000)}`);
       }
     } catch (e) {}
@@ -154,7 +157,6 @@ export const AdminDashboard = () => {
   useEffect(() => {
     if (isAuthenticated) {
       fetchConfig();
-      fetchImageModels();
     }
   }, [isAuthenticated]);
 
@@ -1321,6 +1323,9 @@ export const AdminDashboard = () => {
                             <div className="md:col-span-2">
                               <div className="flex items-center justify-between mb-2">
                                 <label className="block text-xs font-bold opacity-70">URL Gambar Banner (Opsional)</label>
+                                <button type="button" onClick={fetchImageModels} className="text-xs font-bold text-brand-orange">
+                                  Muat daftar model AI
+                                </button>
                                 <select
                                   value={selectedImageModel}
                                   onChange={(e) => {
@@ -1366,7 +1371,12 @@ export const AdminDashboard = () => {
                                   {isGeneratingImageField ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                                 </button>
                               </div>
-                              {config.storeSettings.eventModalImage && (
+                              {isAiImageUrl(config.storeSettings.eventModalImage) && !showAiImagePreview && (
+                                <button type="button" onClick={() => setShowAiImagePreview(true)} className="mt-4 text-sm font-bold text-brand-orange">
+                                  Muat pratinjau gambar AI
+                                </button>
+                              )}
+                              {config.storeSettings.eventModalImage && (!isAiImageUrl(config.storeSettings.eventModalImage) || showAiImagePreview) && (
                                 <div className="mt-4 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 relative bg-black/5 dark:bg-white/5 flex flex-col items-center justify-center p-2 min-h-[150px]">
                                   {isImageLoading && (
                                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/20 dark:bg-black/60 backdrop-blur-sm">

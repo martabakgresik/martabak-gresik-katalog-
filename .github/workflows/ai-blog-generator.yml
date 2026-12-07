@@ -1,9 +1,6 @@
 name: Scheduled AI Blog Generation
 
 on:
-  schedule:
-    # Run every 5 days at 02:00 UTC (09:00 WIB)
-    - cron: '0 2 */5 * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 jobs:
   generate-blog:
