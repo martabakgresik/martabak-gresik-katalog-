@@ -20,8 +20,8 @@ export async function onRequestPost(context: any) {
     }
 
     // Titik lokasi toko Martabak Gresik (dari InlineMap.tsx STORE_COORDS)
-    const origin_lat = -7.153569932013082;
-    const origin_lng = 112.65057337162405;
+    const origin_lat = -7.1691423;
+    const origin_lng = 112.6362364;
 
     // Call Biteship API
     const response = await fetch("https://api.biteship.com/v1/rates/couriers", {

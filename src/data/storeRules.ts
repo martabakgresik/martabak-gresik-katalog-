@@ -28,7 +28,7 @@ export const STORE_RULES = {
   // 📱 Informasi Toko
   profile: {
     name: "Martabak Gresik",
-    address: "Jl. Usman Sadar No. 10, Gresik, Jawa Timur",
+    address: "Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik, Jawa Timur",
     phone: "081330763633",
     sinceYear: "2020",
   },
