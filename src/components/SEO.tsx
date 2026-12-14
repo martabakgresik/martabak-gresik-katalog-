@@ -20,7 +20,7 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({
   title = "Martabak Gresik - Terang Bulan Gresik & Martabak Telor Terenak",
-  description = "Nikmati Martabak Gresik - Terang Bulan Gresik asli yang lumer di lidah dan Martabak Telor gurih premium. Menu lengkap, lokasi Jl. Usman Sadar No 10. Sejak 2020!",
+  description = "Nikmati Martabak Gresik - Terang Bulan Gresik asli yang lumer di lidah dan Martabak Telor gurih premium. Menu lengkap, lokasi Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik. Sejak 2020!",
   image = "https://martabakgresik.my.id/metaseo.webp",
   url = "https://martabakgresik.my.id",
   type = "website",
@@ -66,7 +66,7 @@ export const SEO: React.FC<SEOProps> = ({
     "servesCuisine": ["Indonesian", "Martabak", "Terang Bulan", "Martabak Telor"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Jl. Usman Sadar No 10",
+      "streetAddress": "Jl. Sunan Giri No. 82, Kawisanyar, Kebomas",
       "addressLocality": "Gresik",
       "addressRegion": "Jawa Timur",
       "postalCode": "61118",
@@ -74,8 +74,8 @@ export const SEO: React.FC<SEOProps> = ({
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": -7.1535973,
-      "longitude": 112.6504935
+      "latitude": -7.1691423,
+      "longitude": 112.6362364
     },
     "openingHoursSpecification": [
       {

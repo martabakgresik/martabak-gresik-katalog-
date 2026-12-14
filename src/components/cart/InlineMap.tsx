@@ -30,7 +30,7 @@ const StoreIcon = L.icon({
   shadowSize: [41, 41]
 });
 
-const STORE_COORDS: [number, number] = [-7.153569932013082, 112.65057337162405];
+const STORE_COORDS: [number, number] = [-7.1691423, 112.6362364];
 
 interface InlineMapProps {
   onConfirm: (data: { address: string; lat: number; lng: number; distance: number }) => void;
