@@ -5,6 +5,8 @@ import { QrGenerator } from './components/QrGenerator';
 import { Gallery } from './components/Gallery';
 import { ImageConverter } from './components/ImageConverter';
 import { AdminDashboard } from './views/AdminDashboard';
+import { VoucherLanding } from './features/vouchers/VoucherLanding';
+import { VoucherOrderPage } from './features/vouchers/VoucherOrderPage';
 
 
 
@@ -33,6 +35,14 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     element: <AdminDashboard />,
+  },
+  {
+    path: '/voucher',
+    element: <VoucherLanding />,
+  },
+  {
+    path: '/voucher/pesanan/:publicId',
+    element: <VoucherOrderPage />,
   },
   {
     path: '*',

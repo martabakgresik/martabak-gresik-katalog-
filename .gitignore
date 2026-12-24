@@ -40,3 +40,5 @@ Thumbs.db
 # Agents Customizations
 .agents/
 agentic-awesome-skills/
+# Data lokal dev API (SQLite)
+.vite-data/

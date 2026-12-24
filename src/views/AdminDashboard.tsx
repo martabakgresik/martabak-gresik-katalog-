@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Save, AlertCircle, CheckCircle2, Lock, ArrowLeft, Settings, Pizza, EggFried, Eye, EyeOff, Download, Upload, Plus, Trash2, Search, Image, Star, LayoutDashboard, Sparkles, Loader2, ChevronDown, Calendar, Truck } from 'lucide-react';
+import { Save, AlertCircle, CheckCircle2, Lock, ArrowLeft, Settings, Pizza, EggFried, Eye, EyeOff, Download, Upload, Plus, Trash2, Search, Image, Star, LayoutDashboard, Sparkles, Loader2, ChevronDown, Calendar, Truck, Ticket } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import DatePicker, { registerLocale } from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -13,6 +13,7 @@ registerLocale('id', id);
 import { MENU_SWEET, MENU_SAVORY, ADDONS_SWEET, ADDONS_SAVORY } from '../data/config';
 import { useAppStore } from '../store/useAppStore';
 import { isAiImageUrl } from '../utils/aiImage';
+import { VoucherAdmin } from '../features/vouchers/admin/VoucherAdmin';
 
 export const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -48,7 +49,7 @@ export const AdminDashboard = () => {
     }
   }, [message]);
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'umum' | 'sweet' | 'savory' | 'addons'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'umum' | 'sweet' | 'savory' | 'addons' | 'voucher'>('overview');
   
   // Filter states
   const [searchSweet, setSearchSweet] = useState('');
@@ -715,6 +716,13 @@ export const AdminDashboard = () => {
           >
             <Plus className="w-5 h-5" />
             Addons
+          </button>
+          <button 
+            onClick={() => setActiveTab('voucher')}
+            className={`flex-1 min-w-[120px] px-4 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${activeTab === 'voucher' ? 'bg-white dark:bg-brand-black shadow-md text-brand-orange scale-[1.02]' : 'opacity-60 hover:bg-white/50 dark:hover:bg-white/5 hover:opacity-100'}`}
+          >
+            <Ticket className="w-5 h-5" />
+            Voucher
           </button>
         </div>
 
@@ -2121,6 +2129,10 @@ export const AdminDashboard = () => {
                 </button>
               </div>
             </motion.div>
+          )}
+
+          {activeTab === 'voucher' && (
+            <VoucherAdmin password={password} onNotify={setMessage} />
           )}
 
         </div>

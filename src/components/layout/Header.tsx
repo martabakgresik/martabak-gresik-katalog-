@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  X, Send, Sun, Moon, MapPin, Phone, Clock, Search, ChevronDown, ImageIcon, ShoppingBag, Home, CalendarHeart
+  X, Send, Sun, Moon, MapPin, Phone, Clock, Search, ChevronDown, ImageIcon, ShoppingBag, Home, CalendarHeart, Ticket
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { SCROLL_SPACING } from "../../data/config";
@@ -250,6 +250,14 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <ImageIcon className="w-5 h-5" />
                 {t.viewGallery}
+              </button>
+            </Link>
+            <Link to="/voucher">
+              <button
+                className="bg-white text-brand-black px-8 py-3 rounded-full font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg hover:bg-brand-yellow cursor-pointer"
+              >
+                <Ticket className="w-5 h-5" />
+                Voucher
               </button>
             </Link>
           </div>

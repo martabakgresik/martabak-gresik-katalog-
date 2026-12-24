@@ -1,3 +1,5 @@
+import { createAdminToken, getTokenSecret } from '../../server/adminToken';
+
 export const onRequestPost = async (context) => {
   const { request, env } = context;
   
@@ -7,7 +9,10 @@ export const onRequestPost = async (context) => {
     const validPassword = env.ADMIN_PASSWORD || "admin123";
     
     if (adminPassword === validPassword) {
-      return new Response(JSON.stringify({ success: true }), { 
+      // Token bertanda-tangan untuk endpoint admin yang sensitif (voucher, verifikasi pembayaran).
+      const secret = getTokenSecret(env);
+      const token = secret ? await createAdminToken(secret) : null;
+      return new Response(JSON.stringify({ success: true, token }), { 
         status: 200, 
         headers: { 'Content-Type': 'application/json' } 
       });
