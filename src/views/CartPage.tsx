@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  ShoppingBag, MapPin, Trash2, Minus, Plus, Map, Check, ChevronLeft, ShoppingCart, User, Info, Receipt, QrCode
+  ShoppingBag, MapPin, Trash2, Minus, Plus, Map, Check, ChevronLeft, ShoppingCart, User, Info, Receipt, QrCode, CalendarClock
  } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
 import { InlineMap } from "../components/cart/InlineMap";
 import { DynamicQris } from "../components/DynamicQris";
+import { formatPreorderShort, formatPreorderTime, getNextOpenDate, isFutureDateTime, toDateTimeLocalValue } from "../utils/preorder";
 
 interface CartPageProps {
   totalItems: number;
@@ -44,12 +45,15 @@ export const CartPage: React.FC<CartPageProps> = ({
   const { uiState, checkoutState, storeSettings, setUiState, setCheckoutState, t } = useAppStore();
   
   const [showInlineMap, setShowInlineMap] = useState(true);
-  const { isHoliday, isOpen } = uiState;
-  const { customerName, customerAddress, addressNotes, coordinates, deliveryMethod, distance, promoCodeInput, promoMessage, availableCouriers, selectedCourier, isLoadingShipping } = checkoutState;
+  const { isOpen, uiLang } = uiState;
+  const { customerName, customerAddress, addressNotes, coordinates, deliveryMethod, distance, promoCodeInput, promoMessage, availableCouriers, selectedCourier, isLoadingShipping, preorderTime } = checkoutState;
   const { maxDistance, isEmergencyClosed } = storeSettings;
 
   const isFormValid = customerName.trim() && (deliveryMethod === 'pickup' || (customerAddress.trim() && coordinates && (storeSettings.useShippingAPI ? selectedCourier : true)));
-  const isOrderBlocked = distance > maxDistance || isHoliday || !isOpen || isEmergencyClosed;
+  const isPreorderMode = !isOpen && !isEmergencyClosed;
+  const isPreorderTimeValid = !isPreorderMode || isFutureDateTime(preorderTime);
+  const nextOpenValue = toDateTimeLocalValue(getNextOpenDate(storeSettings));
+  const isOrderBlocked = distance > maxDistance || isEmergencyClosed || !isPreorderTimeValid;
 
   useEffect(() => {
     if (deliveryMethod === 'delivery' && coordinates && checkoutState.isLocationConfirmed) {
@@ -173,6 +177,51 @@ export const CartPage: React.FC<CartPageProps> = ({
                       </button>
                     </div>
                   </div>
+
+                  {/* Pre-Order Section (shown while store is closed) */}
+                  {isPreorderMode && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="rounded-2xl border-2 border-brand-orange/30 bg-brand-orange/5 p-5 space-y-4"
+                    >
+                      <div className="flex items-start gap-3">
+                        <CalendarClock className="w-6 h-6 text-brand-orange shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <h3 className="text-sm font-black uppercase italic dark:text-white">{t.preorderTitle}</h3>
+                          <p className="text-xs font-bold opacity-70 leading-relaxed mt-1">{t.preorderDesc}</p>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="preorder-time" className="block text-xs font-black uppercase tracking-widest opacity-60 mb-2">
+                          {deliveryMethod === 'pickup' ? t.preorderPickupLabel : t.preorderDeliveryLabel}
+                        </label>
+                        <div className="flex flex-col sm:flex-row gap-2">
+                          <input
+                            id="preorder-time"
+                            type="datetime-local"
+                            value={preorderTime || ""}
+                            min={toDateTimeLocalValue(new Date())}
+                            onChange={(e) => setCheckoutState({ preorderTime: e.target.value })}
+                            aria-invalid={!isPreorderTimeValid}
+                            aria-describedby="preorder-time-hint"
+                            className="flex-1 min-w-0 bg-white dark:bg-black/50 border-2 border-brand-black/10 dark:border-white/10 focus:border-brand-orange rounded-xl py-3 px-4 text-sm font-bold outline-none transition-all dark:text-white dark:[color-scheme:dark]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setCheckoutState({ preorderTime: nextOpenValue })}
+                            className="px-4 py-3 rounded-xl bg-brand-black dark:bg-brand-yellow text-white dark:text-brand-black text-[11px] font-black uppercase tracking-wide hover:opacity-90 active:scale-95 transition-all whitespace-nowrap"
+                          >
+                            {t.preorderQuickFill(formatPreorderShort(nextOpenValue, uiLang))}
+                          </button>
+                        </div>
+                        <p id="preorder-time-hint" className={`text-[11px] font-bold mt-2 ${isPreorderTimeValid ? 'opacity-60' : 'text-red-500'}`}>
+                          {preorderTime && !isPreorderTimeValid ? t.preorderTimeInvalid : t.preorderHint}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
 
                   {/* Address Section */}
                   {deliveryMethod === 'delivery' && (
@@ -388,6 +437,15 @@ export const CartPage: React.FC<CartPageProps> = ({
                         <span>-{formatPrice(discountAmount)}</span>
                      </div>
                    )}
+                   {isPreorderMode && preorderTime && isPreorderTimeValid && (
+                     <div className="flex justify-between items-start gap-3 text-sm font-bold text-brand-orange">
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          <CalendarClock className="w-4 h-4" aria-hidden="true" />
+                          {t.preorderSummaryLabel}
+                        </span>
+                        <span className="text-right">{formatPreorderTime(preorderTime, uiLang)}</span>
+                     </div>
+                   )}
 
                    <div className="pt-4 border-t-2 border-dashed border-brand-black/10 dark:border-white/10">
                       <div className="flex justify-between items-end">
@@ -454,12 +512,13 @@ export const CartPage: React.FC<CartPageProps> = ({
                       <div className="flex items-center gap-3">
                         {isEmergencyClosed ? (
                            <span>{t.emergencyClosed}</span>
-                        ) : isHoliday ? (
-                           <span>{t.holidayNow}</span>
-                        ) : !isOpen ? (
-                           <span>{t.storeClosed}</span>
                         ) : distance > maxDistance ? (
                            <span>Lokasi Terlalu Jauh</span>
+                        ) : isPreorderMode ? (
+                           <>
+                             <span className="text-xl tracking-wide">{t.preorderButton}</span>
+                             <CalendarClock className="w-6 h-6" aria-hidden="true" />
+                           </>
                         ) : (
                            <>
                              <span className="text-xl tracking-wide">Pesan via WhatsApp</span>
@@ -468,6 +527,11 @@ export const CartPage: React.FC<CartPageProps> = ({
                         )}
                       </div>
                     </button>
+                    {isPreorderMode && !isPreorderTimeValid && (
+                      <p className="text-xs text-center text-brand-orange font-bold mt-3">
+                        {preorderTime ? t.preorderTimeInvalid : t.preorderTimeRequired}
+                      </p>
+                    )}
                     {!isFormValid && !isOrderBlocked && (
                       <p className="text-xs text-center text-red-500 font-bold mt-3">Lengkapi Nama & Alamat terlebih dahulu!</p>
                     )}

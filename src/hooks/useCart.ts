@@ -1,6 +1,7 @@
 import React from "react";
 import { SHIPPING_RATE_PER_KM, MAX_SHIPPING_DISTANCE, STORE_PHONE } from "../data/config";
 import { useAppStore } from "../store/useAppStore";
+import { formatPreorderTime } from "../utils/preorder";
 
 export interface Addon {
   name: string;
@@ -55,7 +56,8 @@ export const useCart = (customShippingRate?: number, customMaxDistance?: number)
     customerName,
     customerAddress,
     addressNotes,
-    coordinates
+    coordinates,
+    preorderTime
   } = checkoutState;
 
   const [promoCode, setPromoCode] = React.useState<string>("");
@@ -187,7 +189,9 @@ export const useCart = (customShippingRate?: number, customMaxDistance?: number)
   };
 
   const sendWhatsAppOrder = () => {
-    const { t } = useAppStore.getState();
+    const { t, uiState: currentUiState } = useAppStore.getState();
+    const isPreorder = !currentUiState.isOpen && !storeSettings.isEmergencyClosed;
+    const preorderSchedule = isPreorder ? formatPreorderTime(preorderTime, currentUiState.uiLang) : '';
     const phone = STORE_PHONE.replace(/\D/g, '');
     const phoneNumber = phone.startsWith('0') ? '62' + phone.slice(1) : phone;
     let message = `${t.waHeader}\n\n`;
@@ -228,6 +232,10 @@ export const useCart = (customShippingRate?: number, customMaxDistance?: number)
 
     message += `--------------------------\n`;
     message += `${t.waMethod}: *${deliveryMethod === 'pickup' ? t.waPickup : t.waDelivery}*\n`;
+    if (isPreorder && preorderSchedule) {
+      message += `${t.waPreorderNote}\n`;
+      message += `${deliveryMethod === 'pickup' ? t.waPreorderPickup : t.waPreorderDelivery}: *${preorderSchedule}*\n`;
+    }
     if (deliveryMethod === 'delivery') {
       const courierName = storeSettings.useShippingAPI && checkoutState.selectedCourier 
         ? `${checkoutState.selectedCourier.courier_name} - ${checkoutState.selectedCourier.courier_service_name}` 

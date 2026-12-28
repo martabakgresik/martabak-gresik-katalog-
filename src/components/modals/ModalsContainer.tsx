@@ -1,10 +1,11 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  X, MessageCircle, Copy, Check, Facebook, Twitter, ExternalLink, Instagram, Music2, Maximize2, MapPin
+  X, MessageCircle, Copy, Check, Facebook, Twitter, ExternalLink, Instagram, Music2, Maximize2, MapPin, CalendarClock
 } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
 import { DynamicQris } from "../DynamicQris";
+import { formatPreorderTime, isFutureDateTime } from "../../utils/preorder";
 
 interface ModalsContainerProps {
   cart: any[];
@@ -21,8 +22,11 @@ export const ModalsContainer: React.FC<ModalsContainerProps> = ({
   formatPrice,
   storeAddress
 }) => {
-  const { uiState, setUiState, t, storeSettings } = useAppStore();
-  const { storePhone } = storeSettings;
+  const { uiState, setUiState, t, storeSettings, checkoutState } = useAppStore();
+  const { storePhone, isEmergencyClosed } = storeSettings;
+  const preorderSchedule = !uiState.isOpen && !isEmergencyClosed && isFutureDateTime(checkoutState.preorderTime)
+    ? formatPreorderTime(checkoutState.preorderTime, uiState.uiLang)
+    : '';
   const {
     shareItem,
     isGeneralShareOpen,
@@ -276,6 +280,15 @@ export const ModalsContainer: React.FC<ModalsContainerProps> = ({
                     <span className="font-black uppercase dark:text-brand-yellow/60">{t.totalPayment}</span>
                     <span className="text-xl font-black text-brand-orange">{formatPrice(totalPrice)}</span>
                   </div>
+                  {preorderSchedule && (
+                    <div className="flex items-start justify-between gap-4 rounded-2xl border-2 border-brand-orange/30 bg-brand-orange/10 p-4">
+                      <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-orange shrink-0">
+                        <CalendarClock className="w-4 h-4" aria-hidden="true" />
+                        {t.preorderSummaryLabel}
+                      </span>
+                      <span className="text-sm font-black text-right dark:text-white">{preorderSchedule}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* QRIS Section */}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'martabak-gresik-v7'; // Increment version
+const CACHE_NAME = 'martabak-gresik-v8'; // Increment version
 const ASSETS = [
   '/',
   '/index.html',
@@ -61,6 +61,11 @@ self.addEventListener('fetch', (event) => {
   // Bypass caching for API requests to ensure real-time data
   if (url.pathname.startsWith('/api/')) {
     return; // Let the browser handle it directly
+  }
+
+  // Bypass caching for dev server modules so previews always reflect the latest code
+  if (url.pathname.startsWith('/src/') || url.pathname.startsWith('/@') || url.pathname.startsWith('/node_modules/')) {
+    return;
   }
 
   // 2. Static Assets -> Stale-While-Revalidate

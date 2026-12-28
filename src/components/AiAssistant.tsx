@@ -261,10 +261,15 @@ export const AiAssistant = ({
       const storeStatusText = isEmergencyClosed 
         ? (uiLang === 'en' ? "Emergency Closed" : "Tutup Darurat")
         : isHoliday 
-          ? (uiLang === 'en' ? "Holiday" : "Libur")
+          ? (uiLang === 'en' ? "Holiday (Pre-Order still available)" : "Libur (Pre-Order tetap bisa)")
           : isOpen 
             ? (uiLang === 'en' ? `Open (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00)` : `Buka (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00)`)
-            : (uiLang === 'en' ? `Closed (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00)` : `Tutup (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00)`);
+            : (uiLang === 'en' ? `Closed (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00) - Pre-Order still available` : `Tutup (${OPEN_HOUR}:00 - ${CLOSE_HOUR}:00) - Pre-Order tetap bisa`);
+      const preorderNote = !isOpen && !isEmergencyClosed
+        ? (uiLang === 'en'
+            ? 'NOTE: The store is closed right now, but customers CAN pre-order through the Checkout page by choosing a pickup/delivery date & time. Never say orders are impossible.'
+            : 'CATATAN: Toko sedang tutup, TAPI pelanggan TETAP bisa PRE-ORDER lewat halaman Checkout dengan memilih jadwal ambil/antar. Jangan bilang pesanan tidak bisa dilakukan.')
+        : '';
 
        const systemPrompt = `Anda adalah "Asisten Virtual", asisten virtual ${STORE_NAME} yang cerdas, asik, ramah, dan berpengetahuan luas.
        
@@ -289,6 +294,7 @@ export const AiAssistant = ({
 
 STATUS TOKO SAAT INI: ${storeStatusText}
 Waktu sekarang: ${currentTime} WIB
+${preorderNote}
 
 NOMOR WHATSAPP TOKO: ${STORE_PHONE}
 Jika perlu menyertakan link WhatsApp, gunakan format: #whatsapp|${STORE_PHONE}|Pesan opsional

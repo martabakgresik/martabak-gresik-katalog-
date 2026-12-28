@@ -106,6 +106,7 @@ interface CheckoutState {
   availableCouriers: any[];
   selectedCourier: any | null;
   isLoadingShipping: boolean;
+  preorderTime: string;
 }
 
 interface AppState {
@@ -224,6 +225,7 @@ export const useAppStore = create<AppState>()(
           availableCouriers: [],
           selectedCourier: null,
           isLoadingShipping: false,
+          preorderTime: "",
         },
 
         setCheckoutState: (state) =>
@@ -308,6 +310,7 @@ export const useAppStore = create<AppState>()(
             coordinates: state.checkoutState.coordinates,
             distance: state.checkoutState.distance,
             isLocationConfirmed: state.checkoutState.isLocationConfirmed,
+            preorderTime: state.checkoutState.preorderTime,
           }
         }),
       }
