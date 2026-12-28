@@ -94,6 +94,21 @@ export const buildDynamicQrisPayload = (
   return `${body}${crc16Ccitt(body)}`;
 };
 
+/**
+ * Masa berlaku QRIS dinamis yang ditampilkan ke pembeli (detik).
+ * QRIS tidak punya field kedaluwarsa baku di payload, jadi batas waktu ini
+ * dijaga di sisi aplikasi: setelah habis, QR disembunyikan dan dibuat ulang.
+ */
+export const QRIS_VALIDITY_SECONDS = 15 * 60;
+
+/** Format sisa waktu (detik) menjadi mm:ss untuk hitung mundur masa berlaku QRIS. */
+export const formatQrisCountdown = (totalSeconds: number): string => {
+  const seconds = Math.max(0, Math.floor(totalSeconds));
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+};
+
 /** Cek struktur TLV dan CRC sebuah payload QRIS. */
 export const isValidQrisPayload = (payload: string): boolean => {
   if (!payload.startsWith("000201") || payload.length < 8) return false;

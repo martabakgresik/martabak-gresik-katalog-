@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  ShoppingBag, MapPin, Trash2, Minus, Plus, Map, Check, ChevronLeft, ShoppingCart, User, Info, Receipt
+  ShoppingBag, MapPin, Trash2, Minus, Plus, Map, Check, ChevronLeft, ShoppingCart, User, Info, Receipt, QrCode
  } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
 import { InlineMap } from "../components/cart/InlineMap";
+import { DynamicQris } from "../components/DynamicQris";
 
 interface CartPageProps {
   totalItems: number;
@@ -397,6 +398,24 @@ export const CartPage: React.FC<CartPageProps> = ({
                       </div>
                    </div>
                  </div>
+
+                 {/* QRIS DINAMIS */}
+                 {totalPrice > 0 && (
+                   <div className="bg-brand-yellow/20 p-5 rounded-3xl border-2 border-brand-black/10 flex flex-col items-center text-center">
+                     <h3 className="font-black uppercase italic text-sm mb-3 flex items-center gap-2 dark:text-brand-yellow">
+                       <QrCode className="w-4 h-4 text-brand-orange" aria-hidden="true" />
+                       {t.qrisCartTitle}
+                     </h3>
+                     <DynamicQris
+                       amount={totalPrice}
+                       size={168}
+                       ariaLabel={t.qrisDynamicAriaLabel(formatPrice(Math.round(totalPrice)))}
+                     />
+                     <p className="text-[10px] font-bold uppercase opacity-60 leading-tight">
+                       {t.qrisCartHint}
+                     </p>
+                   </div>
+                 )}
 
                  {/* PROMO BOX */}
                  <div className="pt-4 space-y-2">

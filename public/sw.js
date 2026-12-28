@@ -1,4 +1,4 @@
-const CACHE_NAME = 'martabak-gresik-v6'; // Increment version
+const CACHE_NAME = 'martabak-gresik-v7'; // Increment version
 const ASSETS = [
   '/',
   '/index.html',
