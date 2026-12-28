@@ -19,6 +19,7 @@ export const AI_TEXTS: Record<UiLang, {
   catalogSubtitle: string;
   qrisTitle: string;
   qrisSubtitle: string;
+  qrisDynamicSubtitle: string;
   inputPlaceholder: string;
 }> = {
   id: {
@@ -49,6 +50,7 @@ export const AI_TEXTS: Record<UiLang, {
     catalogSubtitle: "Download untuk simpan di galeri HP Kakak",
     qrisTitle: "Metode Pembayaran",
     qrisSubtitle: "Scan kode di atas menggunakan m-banking atau e-wallet favorit Kakak",
+    qrisDynamicSubtitle: "Nominal sudah terkunci otomatis sesuai total pesanan Kakak. Tinggal scan lalu konfirmasi.",
     inputPlaceholder: "Tanya apa aja seputar menu, promo, atau order",
   },
   en: {
@@ -79,6 +81,7 @@ export const AI_TEXTS: Record<UiLang, {
     catalogSubtitle: "Download to save to your phone gallery",
     qrisTitle: "Payment Method",
     qrisSubtitle: "Scan the code above using your favorite m-banking or e-wallet",
+    qrisDynamicSubtitle: "The amount is locked automatically to your order total. Just scan and confirm.",
     inputPlaceholder: "Ask anything about menu, promo, or order",
   },
 };

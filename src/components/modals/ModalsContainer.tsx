@@ -1,9 +1,10 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  X, MessageCircle, Copy, Check, Facebook, Twitter, ExternalLink, Instagram, Music2, Download, Maximize2, MapPin
+  X, MessageCircle, Copy, Check, Facebook, Twitter, ExternalLink, Instagram, Music2, Maximize2, MapPin
 } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
+import { DynamicQris } from "../DynamicQris";
 
 interface ModalsContainerProps {
   cart: any[];
@@ -280,25 +281,16 @@ export const ModalsContainer: React.FC<ModalsContainerProps> = ({
                 {/* QRIS Section */}
                 <div className="bg-brand-yellow/20 p-6 rounded-3xl border-2 border-brand-black/10 flex flex-col items-center text-center">
                   <h4 className="font-black uppercase italic text-sm mb-4 dark:text-brand-yellow">{t.qrisPayment}</h4>
-                  <div className="bg-white p-4 rounded-2xl border-2 border-brand-black shadow-inner mb-4">
-                    <img
-                      src="/qris.png"
-                      alt="QRIS Pembayaran"
-                      className="w-48 h-48 object-contain mx-auto"
-                    />
-                  </div>
-
-                  <a
-                    href="/qris.png"
-                    download="QRIS_Martabak_Gresik.png"
-                    className="mb-4 bg-brand-black text-white px-6 py-3 rounded-xl font-bold text-sm uppercase flex items-center gap-2 hover:bg-brand-orange transition-colors active:scale-95 shadow-md"
-                  >
-                    <Download className="w-4 h-4" />
-                    {t.downloadQris}
-                  </a>
+                  <DynamicQris
+                    amount={totalPrice}
+                    size={192}
+                    downloadLabel={t.downloadQris}
+                    fileName={`QRIS-Martabak-Gresik-${Math.round(totalPrice)}.png`}
+                    ariaLabel={t.qrisDynamicAriaLabel(formatPrice(Math.round(totalPrice)))}
+                  />
 
                   <p className="text-[10px] font-bold uppercase opacity-60 leading-tight">
-                    {t.scanQrisHint}<br />
+                    {t.qrisDynamicHint}<br />
                     {t.saveProofHint}
                   </p>
                 </div>

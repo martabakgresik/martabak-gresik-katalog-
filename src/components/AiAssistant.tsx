@@ -10,7 +10,8 @@ import {
 } from "../data/config";
 import { useAppStore } from "../store/useAppStore";
 import { AI_TEXTS } from "../data/i18n/aiAssistantCopy";
-import { type CartItem } from "../hooks/useCart";
+import { formatPrice, type CartItem } from "../hooks/useCart";
+import { DynamicQris } from "./DynamicQris";
 
 // Helper utilities
 const debounce = (fn: Function, ms: number) => {
@@ -507,15 +508,27 @@ FITUR KHUSUS:
                 <div className="h-0.5 w-12 bg-brand-black dark:bg-brand-yellow mx-auto" />
               </div>
               <div className="bg-white p-3 rounded-3xl shadow-inner mb-5 relative group-hover:scale-105 transition-transform duration-500">
-                <img src="/qris.png" alt="QRIS Martabak Gresik" className="w-full aspect-square object-contain rounded-xl" />
-                <div className="absolute inset-0 border-2 border-brand-black/5 rounded-3xl pointer-events-none" />
+                {totalPrice > 0 ? (
+                  <DynamicQris
+                    amount={totalPrice}
+                    size={210}
+                    ariaLabel={t.qrisDynamicAriaLabel(formatPrice(Math.round(totalPrice)))}
+                  />
+                ) : (
+                  <>
+                    <img src="/qris.png" alt="QRIS Martabak Gresik" className="w-full aspect-square object-contain rounded-xl" />
+                    <div className="absolute inset-0 border-2 border-brand-black/5 rounded-3xl pointer-events-none" />
+                  </>
+                )}
               </div>
               <div className="space-y-3">
                 <div className="flex items-center justify-center gap-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                   <span className="text-[10px] font-black uppercase tracking-widest dark:text-white">QRIS Real-time</span>
                 </div>
-                <p className="text-[9px] text-brand-black/60 dark:text-white/70 font-bold leading-relaxed">{aiText.qrisSubtitle}</p>
+                <p className="text-[9px] text-brand-black/60 dark:text-white/70 font-bold leading-relaxed">
+                  {totalPrice > 0 ? aiText.qrisDynamicSubtitle : aiText.qrisSubtitle}
+                </p>
               </div>
               <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-brand-yellow/10 rounded-full blur-2xl" />
               <div className="absolute -top-6 -left-6 w-24 h-24 bg-brand-orange/10 rounded-full blur-2xl" />
